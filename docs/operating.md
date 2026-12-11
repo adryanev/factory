@@ -166,7 +166,7 @@ back into the `factory` bucket, then start the stack.
 
 ## Runners
 
-The Runner ships as a **JavaScript tarball with Node ≥ 22 as the only
+The Runner ships as a **JavaScript tarball with Node ≥ 26 as the only
 prerequisite** — pure JS end to end, so one tarball serves every platform:
 
 ```sh
@@ -183,7 +183,7 @@ sudo ./deploy/runner/install-macos.sh \
   --control-plane https://factory.example
 ```
 
-It verifies Node ≥ 22 and Xcode (it does not install Xcode — that needs an
+It verifies Node ≥ 26 and Xcode (it does not install Xcode — that needs an
 Apple ID), verifies the checksum, creates the two OS users (`_factory` the
 Runner, `_factoryjob` the agent — the separation is the isolation
 boundary), installs the bundle, and registers a `launchd` daemon that runs

@@ -9,7 +9,7 @@
 # on machines that already must run Xcode.
 #
 # What it does, in order:
-#   1. Verifies prerequisites: root, Node >= 22, Xcode command line tools
+#   1. Verifies prerequisites: root, Node >= 26, Xcode command line tools
 #      (the installer does NOT install Xcode — that needs an Apple ID and
 #      is outside a script's authority; it stops with instructions).
 #   2. Verifies the tarball's SHA-256 against the published checksum
@@ -88,10 +88,10 @@ fi
 
 echo "install-macos: prerequisites..."
 
-command -v node >/dev/null 2>&1 || fail "Node is required (>= 22). Install it first: brew install node"
+command -v node >/dev/null 2>&1 || fail "Node is required (>= 26). Install it first: brew install node"
 NODE_VERSION="$(node --version | sed 's/^v//')"
-if ! printf '%s\n%s\n' "22" "$NODE_VERSION" | sort -V | head -n1 | grep -q '^22$'; then
-  fail "Node >= 22 required, found $NODE_VERSION. Install it first: brew install node"
+if ! printf '%s\n%s\n' "26" "$NODE_VERSION" | sort -V | head -n1 | grep -q '^26$'; then
+  fail "Node >= 26 required, found $NODE_VERSION. Install it first: brew install node"
 fi
 
 if ! xcode-select -p >/dev/null 2>&1; then

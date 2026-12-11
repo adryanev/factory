@@ -3,7 +3,7 @@
 # skew is structurally impossible — the bundle on the wire is always the
 # bundle this API was released with.
 #
-# Runtime shape (all pure JS, node:22-alpine, matching CI's node 22):
+# Runtime shape (all pure JS, node:26-alpine, matching CI's node 26):
 #   /app/dist/db/main.bundle.mjs     the control-plane server (esbuild bundle)
 #   /app/dist/db/migrate.bundle.mjs  the one-shot migration runner
 #   /app/dist/db/sql/*.sql           the three hand-written SQL files, next to
@@ -19,8 +19,8 @@
 # (`main: ./src/index.ts`) — a runtime `node` process must not run raw
 # source, and esbuild inlines it into the bundle, so the runtime stage
 # needs no node_modules at all.
-FROM node:22-alpine AS build
-RUN corepack enable
+FROM node:26-alpine AS build
+RUN npm install -g corepack && corepack enable
 WORKDIR /app
 
 # Manifests first: layer-cached across rebuilds, and --frozen-lockfile keeps
@@ -49,16 +49,16 @@ RUN pnpm --filter @factory/shared run build \
   && pnpm --filter @factory/control-plane run build \
   && pnpm --filter @factory/web run build \
   && pnpm --filter @factory/control-plane exec esbuild src/main.ts \
-       --bundle --platform=node --format=esm --target=node22 \
+       --bundle --platform=node --format=esm --target=node26 \
        --banner:js="import { createRequire as __factoryCreateRequire } from 'node:module'; const require = __factoryCreateRequire(import.meta.url);" \
        --outfile=dist/db/main.bundle.mjs \
   && pnpm --filter @factory/control-plane exec esbuild src/db/migrate.ts \
-       --bundle --platform=node --format=esm --target=node22 \
+       --bundle --platform=node --format=esm --target=node26 \
        --banner:js="import { createRequire as __factoryCreateRequire } from 'node:module'; const require = __factoryCreateRequire(import.meta.url);" \
        --outfile=dist/db/migrate.bundle.mjs \
   && cp packages/control-plane/src/db/sql/*.sql packages/control-plane/dist/db/
 
-FROM node:22-alpine AS runtime
+FROM node:26-alpine AS runtime
 ENV NODE_ENV=production \
     PORT=3000 \
     FACTORY_WEB_DIST_DIR=/app/web

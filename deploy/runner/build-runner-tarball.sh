@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 # build-runner-tarball.sh — builds the Runner release artifact (spec
 # "Packaging self-host", decision 5): a tarball of bundle JS + package.json,
-# with Node >= 22 as the ONLY prerequisite. Pure JS end to end (sandcastle's
+# with Node >= 26 as the ONLY prerequisite. Pure JS end to end (sandcastle's
 # own dependency tree is @clack/prompts, nothing native), so the same
 # tarball serves linux-x64, linux-arm64, and darwin-arm64 — there is no
 # per-platform build matrix, and nothing to cross-compile.
@@ -41,7 +41,7 @@ mkdir -p "$STAGE_DIR/dist"
   --bundle \
   --platform=node \
   --format=esm \
-  --target=node22 \
+  --target=node26 \
   --banner:js="#!/usr/bin/env node
 import { createRequire as __factoryCreateRequire } from 'node:module'; const require = __factoryCreateRequire(import.meta.url);" \
   --outfile="$BUNDLE" \
@@ -54,12 +54,12 @@ cat > "$STAGE_DIR/package.json" <<EOF
   "version": "$VERSION",
   "private": false,
   "type": "module",
-  "description": "factory Runner — joins the pool, claims StepRuns. Node >= 22 required; nothing else.",
+  "description": "factory Runner — joins the pool, claims StepRuns. Node >= 26 required; nothing else.",
   "bin": {
     "factory-runner": "./dist/main.js"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   }
 }
 EOF
@@ -67,7 +67,7 @@ EOF
 cat > "$STAGE_DIR/README.md" <<'EOF'
 # factory-runner
 
-A self-contained bundle: Node >= 22 is the only prerequisite (macOS
+A self-contained bundle: Node >= 26 is the only prerequisite (macOS
 machines already require Xcode for host-mode execution, and Xcode ships
 neither; Homebrew node is the standard path).
 

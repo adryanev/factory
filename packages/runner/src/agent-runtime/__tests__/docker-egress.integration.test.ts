@@ -74,7 +74,7 @@ async function bundleRunner(): Promise<string> {
     bundle: true,
     platform: "node",
     format: "esm",
-    target: "node22",
+    target: "node26",
     banner: {
       js: "#!/usr/bin/env node\nimport { createRequire as __factoryCreateRequire } from 'node:module'; const require = __factoryCreateRequire(import.meta.url);",
     },
